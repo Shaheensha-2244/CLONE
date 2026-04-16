@@ -1,0 +1,616 @@
+body {
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+    background-color: black;
+    overflow-x: hidden;
+
+}
+
+.sidebar {
+    position: fixed;
+    width: 50px;
+    height: 100vh;
+    /* background-color: #0f1014; */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px;
+    transition: 0.3s;
+    z-index: 1000;
+    padding-top: 20px;
+
+}
+
+.sidebar:hover {
+    /* width: 150px; */
+    height: 550px;
+    position: fixed;
+
+}
+
+.star img {
+    width: 50px;
+    margin-bottom: 50px;
+    height: 50px;
+    justify-content: center;
+}
+
+.star {
+    position: relative;
+    width: 100%;
+    height: 50px;
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: center;
+    padding: 0px;
+    top: 15px;
+    left: 20px;
+
+}
+
+.star img:hover {
+    width: 50px;
+    height: 50px;
+    transform: scale(1.1);
+    transition: 0.3s;
+}
+
+.nav-icon {
+    color: #aaa;
+    font-size: 20px;
+    margin: 18px 0;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.nav-icon:hover {
+    color: white;
+
+}
+
+.nav-icon.active {
+    color: white;
+    transform: scale(1.2);
+
+}
+
+.nav-item {
+    width: 100%;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    padding: 0px 0px;
+    color: #aaa;
+    cursor: pointer;
+    transition: 0.3s;
+    margin: 5px 0;
+}
+
+.nav-item i {
+    font-size: 20px;
+    min-width: 20px;
+    text-align: center;
+
+}
+
+.nav-item span {
+    opacity: 0;
+    white-space: nowrap;
+    transition: 0.3s
+}
+
+.sidebar:hover .nav-item span {
+    opacity: 1;
+}
+
+.nav-item:hover {
+    color: white;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.nav-item:hover i {
+    text-shadow: 0 0 10px white;
+
+}
+
+span {
+    padding: 15px;
+}
+
+.main-content {
+    width: 100%;
+    background-color: black;
+    margin-left: 20px;
+    padding: 10px;
+    padding-top: 0px;
+    padding-right: 20px;
+    margin-top: 0px;
+    padding-left: 40px;
+}
+
+.top-banner {
+    width: 100%;
+    display: flex;
+    gap: 1px;
+    padding: 10px;
+}
+
+.banner-left {
+    flex: 1;
+    margin-left: 20px;
+}
+
+.banner-left img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.banner-right {
+    flex: 1;
+}
+
+.banner-right img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 0px;
+}
+
+/* Hero section */
+.hero {
+    width: 100%;
+    position: relative;
+    margin-left: 70px;
+    height: 400px;
+    overflow: hidden;
+}
+
+/* Background image */
+.hero-bg {
+    position: sticky;
+    top: 0px;
+    /* z-index: 1; */
+    width: 100%;
+    height: 100%;
+    margin-left: 20px;
+    object-fit: cover;
+}
+
+/* Dark overlay */
+.hero::after {
+    content: "";
+    position: absolute;
+    top: 0px;
+    left: 80px;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.8), transparent);
+}
+
+/* Content */
+.hero-content {
+    position: absolute;
+    top: 60px;
+    left: 40px;
+    color: white;
+    max-width: 500px;
+    z-index: 2;
+}
+
+.hero-content h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.details {
+    color: #bbb;
+    margin-bottom: 10px;
+}
+
+.desc {
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+/* Tags */
+.tags span {
+    margin-right: 10px;
+    font-size: 13px;
+    color: #ccc;
+}
+
+/* Buttons */
+.buttons {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+.watch {
+    background: linear-gradient(90deg, #00c6ff, #ff2e63);
+    border: none;
+    padding: 10px 18px;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.add {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    padding: 10px 14px;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* =============================== */
+/* Thumbnails + Arrows (NEW CODE) */
+/* =============================== */
+
+.thumb-wrapper {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    display: flex;
+    align-items: center;
+    z-index: 3;
+}
+
+/* Scroll container */
+.thumbnails {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    max-width: 350px;
+    scrollbar-width: none;
+    -ms-over-overflow-style: none;
+    cursor: grab;
+}
+
+
+/* Images */
+.thumbnails img {
+    width: 90px;
+    height: 55px;
+    border-radius: 6px;
+    cursor: pointer;
+    opacity: 0.6;
+    flex-shrink: 0;
+    transition: 0.3s;
+}
+
+.thumbnails img:hover {
+    opacity: 1;
+    transform: scale(1.05);
+}
+
+/* Arrows */
+.arrow {
+    background: rgba(0, 0, 0, 0.6);
+    border: none;
+    color: white;
+    padding: 8px;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.arrow:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.arrow.left {
+    margin-right: 8px;
+}
+
+.arrow.right {
+    margin-left: 8px;
+}
+
+.thumbnails::-webkit-scrollbar {
+    display: none
+}
+
+.thumbnails:active {
+    cursor: grabbing;
+}
+
+/* =============================== */
+/* Hotstar Movie Card (NEW)        */
+/* =============================== */
+
+/* .movie-card {
+    position: relative;
+    width: 170px;
+    height: 250px;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    flex-shrink: 0;
+} */
+
+.movie-card {
+    position: relative;
+    width: 100%;
+    height: 260px;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+/* Movies Row - 6 per line */
+
+.movies-row {
+    display: flex;
+    flex-template-columns: repeat(6, 1fr);
+    /* 6 cards in one row */
+    gap: 15px;
+    padding-left: 90px;
+    padding-right: 20px;
+}
+
+/* .movies-row{
+    display: flex;
+    gap: 10px;
+    padding-left: 90px;
+} */
+
+/* Image */
+.movie-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.3s;
+}
+
+/* Overlay */
+.movie-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 10px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+    opacity: 0;
+    transition: 0.3s;
+}
+
+/* Show overlay on hover */
+.movie-card:hover .movie-overlay {
+    opacity: 1;
+}
+
+/* Zoom effect */
+.movie-card:hover .movie-img {
+    transform: scale(1.1);
+}
+
+.movie-card:hover {
+    transform: scale(1.08);
+    transition: 0.3s;
+    z-index: 10;
+
+}
+
+/* Button */
+.card-watch {
+    width: 100%;
+    background: white;
+    color: black;
+    border: none;
+    padding: 6px;
+    border-radius: 6px;
+    font-size: 12px;
+    margin-bottom: 6px;
+    cursor: pointer;
+}
+
+/* Info */
+.movie-info {
+    font-size: 11px;
+    color: #ccc;
+    margin-bottom: 4px;
+}
+
+/* Description */
+.movie-desc {
+    font-size: 10px;
+    color: #aaa;
+}
+
+.section-title {
+    display: inline-block;
+    color: white;
+    font-size: 20px;
+    font-weight: 600;
+
+    padding: 8px 16px;
+    padding-left: 80px;
+    border-radius: 25px;
+
+    /* Rounded background */
+    background: rgba(255, 255, 255, 0.08);
+
+    /* spacing */
+    margin-left: 10px;
+}
+
+/* =============================== */
+/* FOOTER SECTION (HOTSTAR STYLE) */
+/* =============================== */
+
+.footer {
+    background: #0F1014;
+
+    color: #aaa;
+
+    padding: 40px 80px;
+    margin-left: 70px;
+}
+
+/* Container */
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+/* Columns */
+.footer-column {
+    align-items: center;
+    justify-content: center;
+    width: 22%;
+}
+
+.footer-column h4 {
+    color: white;
+    margin-bottom: 25px;
+    font-size: 16px;
+}
+
+.footer-column p {
+    font-size: 13px;
+    margin: 6px 0;
+    cursor: pointer;
+}
+
+
+.footer-column p:hover {
+    color: white;
+}
+
+/* Social icons */
+.social-icons {
+    display: flex;
+    gap: 15px;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.social-icons i {
+    cursor: pointer;
+}
+
+.social-icons i:hover {
+    color: white;
+}
+
+/* Store buttons */
+.store-buttons img {
+    width: 130px;
+    margin-right: 10px;
+    margin-top: 10px;
+}
+
+.store-buttons {
+    display: flex;
+}
+
+
+/* Footer bottom alignment */
+
+/* =============================== */
+/* HOTSTAR FOOTER BOTTOM STYLE */
+/* =============================== */
+
+.footer-bottom {
+    margin-top: 30px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Copyright text */
+.copy-text {
+    color: #707A94;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+/* Links below */
+.footer-links {
+    display: flex;
+    gap: 5px;
+    margin-left: 0px;
+    padding-left: 0px;
+}
+
+.footer-links span {
+    color: #707A94;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.footer-links span:hover {
+    color: white;
+}
+
+/* ========================= */
+/* 🔥 AD CARD (TOP RIGHT)    */
+/* ========================= */
+
+.ad-card {
+    position: absolute;
+    top: 40px;
+    right: 40px;
+    width: 300px;
+    padding: 20px;
+
+    background: rgba(20, 20, 20, 0.9);
+    border-radius: 12px;
+
+    color: white;
+    z-index: 5;
+}
+
+/* Header */
+.ad-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ad-logo {
+    width: 35px;
+    height: 35px;
+    background: white;
+    border-radius: 6px;
+    padding: 4px;
+}
+
+.ad-header h4 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.ad-header p {
+    margin: 0;
+    font-size: 12px;
+    color: #aaa;
+}
+
+/* Text */
+.ad-text {
+    margin: 15px 0;
+    font-size: 14px;
+    color: #ddd;
+}
+
+/* Button */
+.ad-btn {
+    background: #444;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.ad-btn:hover {
+    background: #666;
+}
