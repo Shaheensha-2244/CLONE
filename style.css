@@ -4,6 +4,8 @@ body {
     box-sizing: border-box;
     background-color: black;
     overflow-x: hidden;
+    display: flex;
+    flex-wrap: wrap;
 
 }
 
@@ -134,16 +136,18 @@ span {
     display: flex;
     gap: 1px;
     padding: 10px;
+    margin-left: 15px;
 }
 
 .banner-left {
     flex: 1;
-    margin-left: 20px;
+    margin-left: 0px;
 }
 
 .banner-left img {
-    width: 100%;
+    width: 50%;
     height: 260px;
+    margin-left: 10px;
     object-fit: cover;
     border-radius: 10px;
 }
@@ -152,31 +156,42 @@ span {
     flex: 1;
 }
 
-.banner-right img {
+/* .ad-card{
+    width:500%;
+    height: 250px;
     width: 100%;
-    height: 260px;
-    object-fit: cover;
-    border-radius: 0px;
-}
+    display: flex;
+    gap: 1px;
+    padding: 10px;
+    margin-left: 0px;
+
+} */
 
 /* Hero section */
 .hero {
-    width: 100%;
     position: relative;
-    margin-left: 70px;
-    height: 400px;
+    height: 100vh;
     overflow: hidden;
 }
 
+
+/* .container{
+    position: sticky;
+    top:0;
+    height: 100vh;
+    z-index:1;
+    overflow: hidden;
+} */
+
 /* Background image */
 .hero-bg {
-    position: sticky;
-    top: 0px;
-    /* z-index: 1; */
-    width: 100%;
+    width: 105%;
     height: 100%;
+    /* z-index: 1; */
     margin-left: 20px;
     object-fit: cover;
+    border-radius: 10px;
+    overflow: hidden;
 }
 
 /* Dark overlay */
@@ -192,12 +207,14 @@ span {
 
 /* Content */
 .hero-content {
+    margin-left: 60px;
     position: absolute;
     top: 60px;
     left: 40px;
     color: white;
     max-width: 500px;
     z-index: 2;
+
 }
 
 .hero-content h1 {
@@ -352,6 +369,7 @@ span {
     gap: 15px;
     padding-left: 90px;
     padding-right: 20px;
+
 }
 
 /* .movies-row{
@@ -366,6 +384,7 @@ span {
     height: 100%;
     object-fit: cover;
     transition: 0.3s;
+    /* border-radius: 50px; */
 }
 
 /* Overlay */
@@ -378,6 +397,7 @@ span {
     background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
     opacity: 0;
     transition: 0.3s;
+    border-radius: 20px;
 }
 
 /* Show overlay on hover */
@@ -556,22 +576,23 @@ span {
 .ad-card {
     position: absolute;
     top: 40px;
-    right: 40px;
-    width: 300px;
-    padding: 20px;
-
+    right: 150px;
     background: rgba(20, 20, 20, 0.9);
     border-radius: 12px;
-
+    padding: 5px;
     color: white;
     z-index: 5;
 }
 
 /* Header */
 .ad-header {
-    display: flex;
     align-items: center;
     gap: 10px;
+    display: flex;
+    gap: 1px;
+    padding: 10px;
+    margin-left: 15px;
+    margin-right: 100%;
 }
 
 .ad-logo {
@@ -613,4 +634,298 @@ span {
 
 .ad-btn:hover {
     background: #666;
+}
+
+/* Section header alignment */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    /* pushes left & right */
+    align-items: center;
+
+    padding: 0px;
+    margin-bottom: 0px;
+}
+
+/* Title */
+.section-title {
+    color: white;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+/* View All */
+.view-all {
+    color: #bbb;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    transition: 0.3s;
+}
+
+/* Hover effect like Hotstar */
+.view-all:hover {
+    color: white;
+}
+
+.view-all i {
+    font-size: 12px;
+}
+
+
+
+/* ========================================= /
+/ 🔥 RESPONSIVE DESIGN (ADD AT END OF FILE) /
+/ ========================================= */
+
+/* Fix global layout issue /
+body {
+display: block; / override flex */
+}
+
+/* Fix movies row (remove wrong property) */
+.movies-row {
+    display: flex;
+    gap: 15px;
+    overflvufg7g7f7fow-x: auto;
+    scroll-behavior: smooth;
+}
+
+.movies-section {}
+
+/* Container */
+.chat-hero {
+    position: relative;
+    width: 600px;
+    height: 250px;
+    border-radius: 20px;
+    overflow: hidden;
+    left: 10px;
+}
+
+/* Background Image */
+.chat-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Chat Box */
+.chat-box {
+    position: absolute;
+    bottom: 85px;
+    left: 40px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    background: white;
+    padding: 12px 15px;
+    border-radius: 30px;
+
+    max-width: 50%;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Text */
+.chat-text {
+    font-size: 14px;
+    color: #333;
+    line-height: 1.4;
+}
+
+/* Buttons */
+.chat-btn {
+    border: none;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+/* Plus button */
+.plus {
+    background: #f1f1f1;
+    color: #333;
+}
+
+/* Send button */
+.send {
+    background: #2c3e50;
+    color: white;
+}
+
+/* Hover */
+.chat-btn:hover {
+    transform: scale(1.1);
+    transition: 0.3s;
+}
+
+
+/* ======================= /
+/ 📱 MOBILE (≤ 768px)     /
+/ ======================= */
+@media (max-width: 768px) {
+
+    /* Sidebar */
+    .sidebar {
+        width: 50px;
+        padding: 10px;
+    }
+
+    .sidebar {
+        height: auto;
+    }
+
+    /* Main Content */
+    .main-content {
+        margin-left: 0;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    /* Hero Section */
+    .hero {
+        height: 70vh;
+    }
+
+    .hero-bg {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .hero-content {
+        top: 80px;
+        left: 10px;
+        max-width: 90%;
+    }
+
+    .hero-content h1 {
+        font-size: 20px;
+    }
+
+    .desc {
+        font-size: 12px;
+    }
+
+    .details {
+        font-size: 12px;
+    }
+
+    /* Thumbnails */
+    .thumb-wrapper {
+        right: 10px;
+        bottom: 10px;
+    }
+
+    .thumbnails {
+        max-width: 250px;
+    }
+
+    .thumbnails img {
+        width: 70px;
+        height: 45px;
+    }
+
+    /* Movies */
+    .movies-row {
+        padding-left: 60px;
+    }
+
+    .movie-card {
+        min-width: 140px;
+        height: 200px;
+    }
+
+    .section-title {
+        font-size: 16px;
+        padding-left: 60px;
+    }
+
+    /* Ad Card */
+    .ad-card {
+        right: 10px;
+        top: 20px;
+    }
+
+    /* Footer */
+    .footer {
+        padding: 20px;
+        margin-left: 0;
+    }
+
+    .footer-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .footer-column {
+        width: 100%;
+    }
+}
+
+/* ======================= /
+/ 📲 TABLET (769–1024px)  /
+/ ======================= */
+@media (min-width: 769px) and (max-width: 1024px) {
+
+    .main-content {
+        margin-left: 60px;
+    }
+
+    .hero {
+        height: 80vh;
+    }
+
+    .hero-content {
+        top: 100px;
+        max-width: 400px;
+    }
+
+    .movie-card {
+        min-width: 200px;
+        height: 280px;
+    }
+
+    .movies-row {
+        padding-left: 70px;
+    }
+
+    .section-title {
+        padding-left: 70px;
+    }
+
+    .footer {
+        padding: 30px;
+    }
+
+    .footer-column {
+        width: 45%;
+    }
+}
+
+/* ======================= /
+/ 💻 LARGE (≥ 1200px)     /
+/ ======================= */
+@media (min-width: 1200px) {
+
+    .movie-card {
+        height: 300px;
+    }
+
+    .hero-content h1 {
+        font-size: 40px;
+    }
+
+    .movies-row {
+        gap: 20px;
+    }
 }
